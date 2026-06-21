@@ -1,0 +1,127 @@
+{% extends 'app_erp/base.html'%}
+
+{% load static %}
+
+{% block content %}
+
+<!-- 'proveedores[en urls.py poner app_name='proveedores']:lista_proveedores'[nombre del path] -->
+<div class="flex flex-col md:flex-row md:items-center justify-between border-b-2 border-gray-400 pb-2">
+    <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 border-gray-400 pb-2"> Movimientos Inventario </h2>
+    <div class="mt-4 md:mt-0 space-x-2">
+        <a href="#" class="bg-green-600 text-white font-semiblod py-2 px-6 rounded-lg transition-colors duration-300 hover:bg-green-700">Crear Movimiento Inventario</a>
+    </div>
+    <div class="mt-4 md:mt-0 space-x-2">
+        <a href="{% url 'inventario:lista_stock'%}" class="bg-indigo-600 text-white font-semiblod py-2 px-4 rounded-lg transition duration-300 hover:bg-indigo-700">Lista Stock</a>
+    </div>
+</div>
+
+<div class="mb-6 p-4 border rounded-lg bg-gray-50">
+    <form method="get" action="{% url  'inventario:lista_movimientos' %}" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+        <div class="col-span-1">
+            <label class="block text-sm font-medium text-gray-700">Localizacion</label>
+            <select name="localizacion" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                <option value="">Todas</option>
+                {% for loc in localizaciones %}
+                <option value="{{loc.id_localizacion}}" {% if request.GET.localizacion == loc.id_localizacion %} selected {%endif%}>{{loc.nombre}}</option>
+                {%endfor%}
+            </select>
+        </div>
+        <div class="col-span-1">
+            <label class="block text-sm font-medium text-gray-700">Tipo Movimiento</label>
+            <select name="tipo" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                <option value="">Todas</option>
+                {% for t in tipos_mov %}
+                <option value="{{t.id}}" {% if request.GET.tipo == t.id|stringformat:"s" %} selected {%endif%}>{{t.nombre}}</option>
+                {%endfor%}
+            </select>
+        </div>
+
+
+
+        <div class="col-span-1 md:col-span-2 flex items-center space-x-2">
+            <button type="submit" class="bg-[#233b6e] text-white px-6 py-2 rounded-lg shadow-md hover:bg-[#1a2c53] transition duration-300">Filtro</button>
+            <a href="{% url 'inventario:lista_movimientos'%}" class="bg-gray-500 text-white px-6 py-2 rounded-lg shadow-md hover:bg-gray-600 transition duration-300 text-center">Limpiar</a>
+            <a href="?export=csv{%for key,value in request.GET.items%}{%if key != 'page'%}&{{key}}={{value}}{%endif%}{%endfor%}" class="bg-green-600 text-white py-2 px-6 rounded-lg transition duration-300 hover:bg-green-700">Exportar a CSV</a>
+            <div class="flex flex-col md_flex-row nd:items-center justify-between mb-6 border-b-2 border-gray-400 pb-2">
+                <div class="mt-4 md:mt-0 space-x-2 flex">
+
+                </div>
+            </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="bg-white p-6 rounded-lg shadow-md overflow-x-auto">
+    <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+            <tr>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Localización</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID movimiento</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Fecha</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Material</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Unidad</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tipo movimiento</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Precio</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Usuario</th>
+            </tr>
+        </thead>
+        <tbody class="bg-withe divide-y divide-gray-200">
+            {% for m in page_obj %}
+            <tr>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{m.id_localizacion.nombre}}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{m.id_movimiento_inventario}}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{m.creado_el|date:"Y-m-d H:i"}}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{m.id_material}}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{m.cantidad}} {{m.tipo_unidad.simbolo}}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{m.tipo_movimiento.simbolo}}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{m.precio|floatformat:0}}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{m.creado_por.username}}</td>
+            </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7" class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">Movimientos de inventario no encontrados</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+{% if page_obj.has_other_pages %}
+<div class="flex justify-center mt-6">
+    <nav class="inline-flex items-center space-x-1">
+
+        {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number}}&localizacion={{request.GET.localizacion}}&tipo={{request.GET.tipo}}" class="relative inline-flex items-center px-2 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700">
+            <span class="sr-only">Previo</span>
+            &lsaquo;
+        </a>
+        {% endif %}
+
+        {% for i in page_obj.paginator.page_range %}
+            {% if page_obj.number == i %}
+                <span class="px-3 py-2 border rounded bg-gray-300">
+                    {{ i }}
+                </span>
+            {% else %}
+                <a href="?page={{i}}&localizacion={{request.GET.localizacion}}&tipo={{request.GET.tipo}}"class="relative inline-flex items-center px-2 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700">
+                    {{ i }}
+                </a>
+            {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <a href="?page={{page_obj.next_page_number}}&localizacion={{request.GET.localizacion}}&tipo={{request.GET.tipo}}"class="relative inline-flex items-center px-2 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700">
+            <span class="sr-only">Siguiente</span>
+            &rsaquo;
+        </a>
+        <a href="?page={{page_obj.next_page_number}}&localizacion={{request.GET.localizacion}}&tipo={{request.GET.tipo}}"class="relative inline-flex items-center px-2 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700">
+            <span class="sr-only">Atras</span>
+            &rsaquo;
+        </a>
+        {% endif %}
+    </nav>
+</div>
+{% endif %}
+</div>
+
+{% endblock content %}

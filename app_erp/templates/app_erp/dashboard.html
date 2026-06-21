@@ -1,0 +1,85 @@
+{% extends 'app_erp/base.html'%}
+{% load static %}
+{% block content %}
+
+<h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 border-gray-400 pb-2">Dashboard</h2>
+
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+    {% if permissions.materiales > 0 %}
+    <a href="{%url 'materiales:lista_materiales'%}" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+        <div class="flex flex-col items-center text-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-brick-wall-icon lucide-brick-wall"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 9v6"/><path d="M16 15v6"/><path d="M16 3v6"/><path d="M3 15h18"/><path d="M3 9h18"/><path d="M8 15v6"/><path d="M8 3v6"/></svg>
+            <h3 class="text-xl font-semibold text-gray-800">Materiales</h3>
+            <p class="text-gray-500 text-sm mt-1">{%if permissions.materiales == 1%}Sólo vista{%else%}Leer y editar{%endif%}</p>
+        </div>
+    </a>
+    {%endif%}
+
+    {% if permissions.clientes > 0 %}
+    <a href="{% url 'clientes:lista_clientes'%}" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+        <div class="flex flex-col items-center text-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-handshake-icon lucide-handshake"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
+            <h3 class="text-xl font-semibold text-gray-800">Clientes</h3>
+            <p class="text-gray-500 text-sm mt-1">{%if permissions.clientes == 1%}Sólo vista{%else%}Leer y editar{%endif%}</p>
+        </div>
+    </a>
+    {%endif%}
+
+    {% if permissions.proveedores > 0 %}
+    <a href="{% url 'proveedores:lista_proveedores'%}" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+        <div class="flex flex-col items-center text-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-truck-icon lucide-truck"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+            <h3 class="text-xl font-semibold text-gray-800">Proveedores</h3>
+            <p class="text-gray-500 text-sm mt-1">{%if permissions.proveedores == 1%}Sólo vista{%else%}Leer y editar{%endif%}</p>
+        </div>
+    </a>
+    {%endif%}
+    {% if permissions.compras > 0 %}
+    <a href="{% url 'compras:lista_orden_compras'%}" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+        <div class="flex flex-col items-center text-center">
+           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart-icon lucide-shopping-cart"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            <h3 class="text-xl font-semibold text-gray-800">Compras</h3>
+            <p class="text-gray-500 text-sm mt-1">{%if permissions.compras == 1%}Sólo vista{%else%}Leer y editar{%endif%}</p>
+        </div>
+    </a>
+    {%endif%}
+
+    {% if permissions.ventas > 0 %}
+    <a href="#" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+        <div class="flex flex-col items-center text-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-pound-sterling-icon lucide-circle-pound-sterling"><circle cx="12" cy="12" r="10"/><path d="M10 16V9.5a1 1 0 0 1 5 0"/><path d="M8 12h4"/><path d="M8 16h7"/></svg>
+            <h3 class="text-xl font-semibold text-gray-800">Ventas</h3>
+            <p class="text-gray-500 text-sm mt-1">{%if permissions.ventas == 1%}Sólo vista{%else%}Leer y editar{%endif%}</p>
+        </div>
+    </a>
+    {%endif%}
+
+    {% if permissions.inventario > 0 %}
+    <a href="{% url 'inventario:lista_movimientos'%}" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+        <div class="flex flex-col items-center text-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shelving-unit-icon lucide-shelving-unit"><path d="M12 12V9a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/><path d="M16 20v-3a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3"/><path d="M20 22V2"/><path d="M4 12h16"/><path d="M4 20h16"/><path d="M4 2v20"/><path d="M4 4h16"/></svg>
+            <h3 class="text-xl font-semibold text-gray-800">Inventario</h3>
+            <p class="text-gray-500 text-sm mt-1">{%if permissions.inventario == 1%}Sólo vista{%else%}Leer y editar{%endif%}</p>
+        </div>
+    </a>
+    {%endif%}
+    {% if permissions.contabilidad > 0 %}
+    <a href="#" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+        <div class="flex flex-col items-center text-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-receipt-text-icon lucide-receipt-text"><path d="M13 16H8"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg>
+            <h3 class="text-xl font-semibold text-gray-800">Contabilidad</h3>
+            <p class="text-gray-500 text-sm mt-1">{%if permissions.contabilidad == 1%}Sólo vista{%else%}Leer y editar{%endif%}</p>
+        </div>
+    </a>
+    {%endif%}
+    {% if permissions.reportes > 0 %}
+    <a href="#" class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+        <div class="flex flex-col items-center text-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-menu-icon lucide-square-menu"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 8h10"/><path d="M7 12h10"/><path d="M7 16h10"/></svg>
+            <h3 class="text-xl font-semibold text-gray-800">Reportes</h3>
+            <p class="text-gray-500 text-sm mt-1">{%if permissions.reportes == 1%}Sólo vista{%else%}Leer y editar{%endif%}</p>
+        </div>
+    </a>
+    {%endif%}
+</div>
+{% endblock %}

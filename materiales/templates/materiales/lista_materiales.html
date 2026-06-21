@@ -1,0 +1,174 @@
+{% extends 'app_erp/base.html'%}
+
+{% load static %}
+
+{% block content %}
+
+<!-- 'materiales[en urls.py poner app_name='materiales']:lista_materiales'[nombre del path] -->
+
+<div class="mb-6 p-4 border rounded-lg bg-gray-50">
+    <form method="get" action="{% url  'materiales:lista_materiales' %}" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+        <div class="col-span-1">
+            <label for="" class="block text-sm font-medium text-gray-700">ID Material</label>
+            <input type="text" name="id_material" id="id_material" value="{{request.GET.id_material}}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring-indigo-200 focus:ring-opacity-50">
+        </div>
+        <div class="col-span-1">
+            <label for="" class="block text-sm font-medium text-gray-700">Nombre</label>
+            <input type="text" name="nombre" id="nombre" value="{{request.GET.nombre}}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring-indigo-200 focus:ring-opacity-50">
+        </div>
+        <div class="col-span-1">
+            <label for="" class="block text-sm font-medium text-gray-700">Marca</label>
+            <input type="text" name="marca" id="marca" value="{{request.GET.marca}}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring-indigo-200 focus:ring-opacity-50">
+        </div>
+        <div class="col-span-1">
+            <label for="tipo_material" class="block text-sm font-medium text-gray-700">Tipo material</label>
+            <select name="tipo_material" id="tipo_material"
+            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring-indigo-200 focus:ring-opacity-50">
+            <option value="" {% if not request.GET.tipo_material %}selected{% endif %}>Todas</option>
+            {% for tipo_material_obj in total_tipo_material %}
+                <option value="{{tipo_material_obj.nombre}}" {% if request.GET.tipo_material == tipo_material_obj.nombre %}selected{% endif %}>
+                    {{tipo_material_obj.nombre}}
+                </option>
+            {% endfor %}
+            </select>
+        </div>
+        <div class="col-span-1">
+            <label for="estado" class="block text-sm font-medium text-gray-700">Estado</label>
+            <select name="estado" id="estado" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring-indigo-200 focus:ring-opacity-50">
+            <option value="" {% if not request.GET.estado %}selected{% endif %}>Todas</option>
+            <option value="Activo" {% if request.GET.estado == 'Activo' %}selected{% endif %}>Activo</option>
+            <option value="Inactivo" {% if request.GET.estado == 'Inactivo' %}selected{% endif %}>Inactivo</option>
+            </select>
+        </div>
+        <div class="col-span-1 md:col-span-4">
+            <div class="flex items-center justify-between">
+                <div class="flex space-x-2">
+                    <button type="submit" class="w-full md:w-auto bg-[#233b6e] text-white px-4 py-2 rounded-lg shadow-md hover:bg-[#1a2c53] transition-colors duration-300">Filtro</button>
+                    <a href="{% url 'materiales:lista_materiales'%}" class="w-full md:w-auto bg-gray-500 text-white px-4 py-2 rounded-lg shadow-md hover:bg-gray-600 transition-colors duration-300 text-center">Limpiar</a>
+                </div>
+                <div class="flex items-center space-x-2 mt-4 md:mt-0">
+                    <a href="?export=csv{%for key,value in request.GET.items%}{%if key != 'page'%}&{{key}}={{value}}{%endif%}{%endfor%}" class="bg-green-600 text-white font-semiblod py-2 px-6 rounded-lg transition-colors duration-300 hover:bg-green-700">
+                        Exportar a CSV
+                    </a>
+                </div>
+                <div class="flex justify-end mb-4">
+                    <a href="{% url 'materiales:crear_bulk_materiales' %}" class="bg-indigo-600 text-white font-semiblod py-2 px-4 rounded-md shadow-md hover:bg-indigo-700 transition duration-300">
+                        Cargar bulk CSV
+                    </a>
+                </div>
+                {% if permissions.materiales >= 2%}
+                <a href="{% url 'materiales:crear_materiales' %}" class="bg-[#233b6e] text-white font-semiblod py-2 px-6 rounded-lg text-center transition-colors duration-300 hover:bg-[#1a2c53]">Crear nuevo material</a>
+                {% endif %}
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="bg-white p-6 rounded-lg shadow-md overflow-x-auto">
+    <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+            <tr>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">
+                    <a href="?{% if request.GET.tipo_material %}tipo_material={{ request.GET.tipo_material }}&{% endif %}{% if request.GET.unidad_medida %}unidad_medida={{ request.GET.unidad_medida }}&{% endif %}{% if request.GET.estado %}estado={{ request.GET.estado }}&{% endif %}ordenar=id_material&dir={% if ordenar_actual == 'id_material' and direccion_actual == 'asc' %}desc{% else %}asc{% endif %}">
+                        ID Material
+                    </a>
+                </th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">
+                    <a href="?{% if request.GET.tipo_material %}tipo_material={{ request.GET.tipo_material }}&{% endif %}{% if request.GET.unidad_medida %}unidad_medida={{ request.GET.unidad_medida }}&{% endif %}{% if request.GET.estado %}estado={{ request.GET.estado }}&{% endif %}ordenar=nombre&dir={% if ordenar_actual == 'nombre' and direccion_actual == 'asc' %}desc{% else %}asc{% endif %}">
+                    Nombre 
+                    {% if ordenar_actual == 'nombre' %}
+                        {% if direccion_actual == 'asc' %}
+                            ↑
+                        {% else %}
+                            ↓
+                        {% endif %}
+                    {% endif %}
+                    </a>
+                </th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Marca</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Descripción</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Precio</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Cantidad</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Unidad medida</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Tipo material</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Estado</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Usuario</th>
+                {% if permissions.materiales >= 2 %}    
+                <th scope="col" class="px-6 py-3 relative">Actions</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody class="bg-withe divide-y divide-gray-200">
+            {% for material in page_obj %}
+            <tr>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{material.id_material}}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{material.nombre}}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{material.marca}}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{material.descripcion}}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{material.precio}}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{material.cantidad}}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{material.unidad_medida}}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{material.tipo_material}}</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="px-2 inline-flex text-xs leading-5 font-semiblod rounded-full {% if material.estado.nombre == 'Activo'%} bg-green-100 text-green-800 {%else%}bg-red-100 text-red-800{%endif%}">
+                        {{material.estado.nombre}}
+                    </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{material.creado_por.username}}</td>
+                {% if permissions.materiales >= 2 %}
+                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                    <a href="{% url 'materiales:editar_material' material.pk%}" class="text-indigo-600 hover:text-indigo-900 mr-4">Editar</a>
+                    <form action="{% url 'materiales:eliminar_material' material.pk%}" method="post" class="inline-block">
+                        {% csrf_token %}
+                        <button type="submit" class="text-red-600 hover:text-red-900 transition-colors duration-300" title="Delete" onclick="return confirm('¿Estás seguro de eliminar este material?')">
+                            Eliminar
+                        </button>
+                    </form>
+                </td>
+                {% endif %}
+            </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7" class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">Materiales no encontrados</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% if page_obj.has_other_pages %}
+<div class="flex justify-center mt-6">
+    <nav class="relative z-0 inline-flex rounded-md shadow-sm space-x-xp" aria-label="Pagination">
+        {% if page_obj.has_previous %}
+        <a href="?page=&id_material={{request.GET.id_material}}&nombre={{request.GET.nombre}}&tipo_material={{request.GET.tipo_material}}&estado={{request.GET.estado}}" class="relative inline-flex items-center px-2 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+            <span class="sr-only">Anterior</span>
+            &lsaquo;
+        </a>
+        {% endif %}
+
+        {% for i in page_obj.paginator.page_range %}
+        {% if page_obj.number == i %}
+        <span class="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-gray-200 text-sm font-medium text-gray-700">
+            {{i}}
+        </span>
+        {%else%}
+        <a href="?page={{i}}&id_material={{request.GET.id_material}}&nombre={{request.GET.nombre}}&tipo_material={{request.GET.tipo_material}}&estado={{request.GET.estado}}" class="relative inline-flex items-center px-2 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+            {{i}}
+        </a>
+        {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <a href="?page={{page_obj.next_page_number}}&id_material={{request.GET.id_material}}&nombre={{request.GET.nombre}}&tipo_material={{request.GET.tipo_material}}&estado={{request.GET.estado}}">
+            <span class="sr-only">Siguiente</span>
+            &rsaquo;
+        </a>
+        <a href="?page={{page_obj.paginator.num_pages}}&id_material={{request.GET.id_material}}&nombre={{request.GET.nombre}}&tipo_material={{request.GET.tipo_material}}&estado={{request.GET.estado}}">
+            <span class="sr-only">Anterior</span>
+            &rsaquo;
+        </a>
+    </nav>
+    {% endif %}
+</div>
+{% endif %}
+</div>
+
+{% endblock content %}

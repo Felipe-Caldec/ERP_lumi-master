@@ -1,0 +1,249 @@
+{% extends 'app_erp/base.html'%}
+{% load static %}
+
+{% block content %}
+
+<h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 border-gray-400 pb-2">Recepción</h2>
+
+<div class="max-w-3xl mx-auto bg-white p-8 rounded-lg shadow-md mt-10">
+    <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 border-gray-400 pb-2"> 
+        Recepción por Orden de Compra #{{orden_compra.id_orden_compra}}
+    </h2>
+    <form method="post" id="recepcion-form" class="space-y-6">
+        {% csrf_token %}
+        <input type="hidden" name="oc_pk" value="{{orden_compra.pk}}">
+        <h3 class="text-xl font-semiblod text-gray-700 mb-4">Información de Recepción</h3>
+        <div>
+            <label for="fecha_recibido" class="block text-sm font-medium text-gray-700 w-1/3">Fecha Recepción</label>
+            <div class="mt-1 w-2/3">
+                <input type="date" name="fecha_recibido" id="fecha_recibido" required
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+            </div>
+        </div>
+
+        <hr class="my-6">
+
+        <h3 class="text-xl font-semiblod text-gray-700 mb-4">Proveedor Master Data</h3>
+        {% with proveedor=orden_compra.nombre_proveedor %}
+        <div class="space-y-4">
+            <div class="flex items-center space-x-4">
+                <label class="block text-sm font-medium text-gray-700 w-1/3">Nombre Proveedor</label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" readonly class="w-2/3 px-3 py-2 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed"
+                    value="{{proveedor.nombre}}">
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <label class="block text-sm font-medium text-gray-700 w-1/3">Rut Proveedor</label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" readonly class="w-2/3 px-3 py-2 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed"
+                    value="{{proveedor.rut_empresa}}">
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <label class="block text-sm font-medium text-gray-700 w-1/3">Comuna</label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" readonly class="w-2/3 px-3 py-2 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed"
+                    value="{{proveedor.comuna}}">
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <label class="block text-sm font-medium text-gray-700 w-1/3">Dirección</label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" readonly class="w-2/3 px-3 py-2 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed"
+                    value="{{proveedor.direccion}}">
+                </div>
+            </div>
+        </div>
+        {%endwith%}
+
+
+        <hr class="my-6">
+        <h3 class="text-xl font-semiblod text-gray-700 mb-4">Línea Items para Recibir</h3>
+
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">#</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">ID Material</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Cantidad Orden</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Recibido Antes</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Cantidad Recibida</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Localización</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Unidad</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Precio</th>
+                        <th class="px-3 py-2"></th>
+                    </tr>
+                </thead>
+                <tbody id="linea-items-container" class="bg-white divide-y divide-gray-200">
+                        {% for line in lineas_orden %}
+                        <tr class="hover:bg-blue-50">
+                            <td class="px-3 py-2 text-sm text-gray-500">{{line.posicion}}</td>
+                            <td class="px-3 py-2 text-sm text-gray-500">{{line.id_material.id_material}}</td>
+                            <td class="px-3 py-2 text-sm text-gray-500">{{line.cantidad}}</td>
+                            <td class="px-3 py-2 text-sm text-gray-500">{{line.cantidad_recibida}}</td>
+                            <td class="px-3 py-2">
+                                <input type="number" 
+                                name="cantidad_{{line.pk}}" 
+                                id="cantidad_{{line.pk}}"
+                                data-pk="{{line.pk}}"
+                                data-cantidad-orden="{{line.cantidad}}"
+                                data-recibida-antes="{{line.cantidad_recibida}}"
+                                value="{{line.cantidad_pendiente}}"
+                                min= 0
+                                max="{{line.cantidad_pendiente}}"
+                                class="input-cantidad-recibida w-20 px-2 py-1 border border-gray-300 rounded-md text-sm focus:ring-green-500 focus:border-green-500 text-right"
+                                >
+                            </td>
+                            <td class="px-3 py-2">
+                                <select name="localizacion_{{line.pk}}" required class="w-32 px-2 py-1 border border-gray-300 rounded-md text-sm focus:ring-green-500 focus:border-green-500 text-left">
+                                    <option value="">Selecciona Localización</option>
+                                    {%for local in localizacion %}
+                                    <option value="{{local.pk}}">{{local.codigo}} - {{local.nombre}}</option>
+                                    {%endfor%}
+                                </select>
+                            </td>
+                            <td class="px-3 py-2 text-sm text-gray-500">{{line.unidad_material}}</td>
+                            <td class="px-3 py-2 text-sm text-gray-500">{{line.precio|floatformat:2}}</td> 
+                            <td class="hidden"><input type="hidden" name="linea_pk" value="{{line.pk}}"></td>    
+                        </tr>
+                                                                               
+                        {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
+
+        <hr class="my-6">
+        <div class="flex justify-end space-x-4 pt-6">
+                <a href="{% url 'compras:detalle_orden_compra' pk=orden_compra.pk%}" class="bg-gray-300 text-gray-800 font-semiblod py-2 px-6 rounded-lg transition-colors duration-300 hover:bg-gray-400">
+                    Cancelar
+                </a>
+            <button type="submit" id="post-gr-btn" class="bg-green-600 text-white font-semiblod py-2 px-6 rounded-lg transition-colors duration-300 hover:bg-green-700">
+                Grabar Recepción
+            </button>
+        </div>
+    </form>
+</div>
+
+{% endblock content %}
+{% block extra_js %}
+
+<script>
+
+    window.addEventListener('DOMContentLoaded', function(){
+        window.scrollTo(0,0);
+        const form = document.getElementById('recepcion-form');
+        const submitBtn = document.getElementById('post-gr-btn');
+        const inputCantidadRecibida = document.querySelectorAll('.input-cantidad-recibida');
+
+        const validarCantidades = () => {
+            let totalRecibido = 0;
+            inputCantidadRecibida.forEach(input => {
+                totalRecibido += parseFloat(input.value) || 0;
+            });
+            return totalRecibido > 0;
+        };
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            if(!validarCantidades()) {
+                alert('Debe recibir al menos 1 cantidad');
+                return;
+            }
+            const ocPk = form.querySelector('[name="oc_pk"]').value;
+            console.log("OC PK:", ocPk);
+            const FechaRecepcion = form.querySelector('[name="fecha_recibido"]').value;
+            const csrftoken = form.querySelector('[name="csrfmiddlewaretoken"]').value;
+
+            if(!FechaRecepcion) {
+                alert('Fecha de entrega obligatoria');
+                return;
+            }
+
+            const lines = [];
+            let todasLocalizacionesSeleccionadas = true;
+
+            form.querySelectorAll('input[name="linea_pk"]').forEach(hiddenInput => {
+                const linePK = hiddenInput.value;
+                const inputCantidad = document.getElementById(`cantidad_${linePK}`);
+                const localizacionSeleccionada = form.querySelector(`select[name="localizacion_${linePK}"]`);
+                const cantidadRecibida = parseFloat(inputCantidad.value) || 0;
+                const localizacionPk = localizacionSeleccionada.value;
+
+
+                if (cantidadRecibida > 0) {
+                    if (!localizacionPk) {
+                        todasLocalizacionesSeleccionadas = false;
+                        return;
+                    }
+
+                    lines.push({
+                        linea_pk : linePK,
+                        cantidad_recibida: cantidadRecibida,
+                        localizacion_pk: localizacionPk
+                    });
+                }
+            });
+            if (!todasLocalizacionesSeleccionadas) {
+                alert('Por favor, selecciona una localización para cada línea con cantidad recibida');
+                return;
+            }
+
+            const payload = {
+                oc_pk: ocPk,
+                fecha_recepcion: FechaRecepcion,
+                lines: lines
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Procesando...';
+
+            try {
+                const response = await fetch('{% url "compras:post_recepcion"%}', {
+                    method:'POST',
+                    headers:{
+                        'Content-Type':'application/json',
+                        'X-CSRFToken': csrftoken
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if(response.ok) {
+                    alert(`Recepcion ${data.id_recepcion} grabado exitosamente. Estado OC actualizado`);
+                    window.location.href = data.redirect_url;
+                }else{
+                    throw new Error(data.error || `Error ${response.status}`);
+                }
+            } catch (error) {
+                alert(`Error en guardado recepción: ${error.message}`);
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Guardar Recepcion';
+            }
+        });
+
+        inputCantidadRecibida.forEach(input => {
+            input.addEventListener('input', function(){
+                const max = parseFloat(this.getAttribute('max'));
+                let value = parseFloat(this.value);
+                
+                if (isNaN(value)|| value < 0) {
+                    this.value = 0;
+                    value = 0;
+                }
+
+                if (value > max) {
+                    this.value = max;
+                }
+            });
+        });
+    });
+  
+        
+</script>
+
+{% endblock extra_js %}

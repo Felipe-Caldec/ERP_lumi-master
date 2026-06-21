@@ -1,0 +1,463 @@
+{% extends 'app_erp/base.html'%}
+{% load static %}
+
+{% block title %}
+{% if is_detail %}
+    Detalle pedido 
+{% else %}
+    Crear Nueva Orden de Compra
+{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 border-gray-400 pb-2">Compras</h2>
+
+<div class="max-w-3xl mx-auto bg-white p-8 rounded-lg shadow-md mt-10">
+    <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 border-gray-400 pb-2">{%if is_detail %}
+        Detalle Orden de Compra # {{ orden_compra.id_orden_compra}}
+        <span class="text-xl font-normal ml-4 text-gray-600">
+            ({{orden_compra.estado.simbolo}})
+        </span>
+        {%else%}
+            Crear Nueva Orden de Compra
+        {%endif%}
+    </h2>
+    <form method="post" class="space-y-6" onsubmit="return false">
+        {% csrf_token %}
+        <h3 class="text-xl font-semiblod text-gray-700 mb-4">Selecciona un proveedor</h3>
+        <div>
+            <label for="buscar_proveedor" class="block text-sm font-medium text-gray-700 w-1/3">Buscar Nombre Proveedor</label>
+            <div class="mt-1 w-2/3">
+                <input type="text" id="buscar_proveedor" placeholder="Ingresa nombre Proveedor y presiona Enter" 
+                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 {% if is_detail %}bg-gray-100 cursor-not-allowed{%endif%}" 
+                {% if is_detail %} readonly value="{{orden_compra.nombre_proveedor.nombre}}" {%endif%}>
+            </div>
+        </div>
+
+        <input type="hidden" name="proveedor_pk" id="input_nombre" {%if is_detail%} readonly value="{{orden_compra.nombre_proveedor.pk}}"{%endif%}>
+
+        <hr class="my-6">
+
+        <h3 class="text-xl font-semiblod text-gray-700 mb-4">Proveedor Master Data</h3>
+        <div class="space-y-4" id="proveedor_data_fields">
+            {% with proveedor=orden_compra.nombre_proveedor%}
+            <div class="flex items-center space-x-4">
+                <label class="block text-sm font-medium text-gray-700 w-1/3">Nombre legal</label>
+                <div class="mt-1 w-2/3">
+                <input type="text" id="display_nombre_legal" readonly 
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed"
+                    {%if is_detail%} value="{{proveedor.nombre_legal}}"{%endif%}>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <label class="block text-sm font-medium text-gray-700 w-1/3">Rut empresa</label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" id="display_rut_empresa" readonly 
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed"
+                    {%if is_detail%} value="{{proveedor.rut_empresa}}"{%endif%}>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <label class="block text-sm font-medium text-gray-700 w-1/3">Región</label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" id="display_region" readonly 
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed"
+                    {%if is_detail%} value="{{proveedor.region}}"{%endif%}>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <label class="block text-sm font-medium text-gray-700 w-1/3">Comuna</label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" id="display_comuna" readonly 
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed"
+                    {%if is_detail%} value="{{proveedor.comuna}}"{%endif%}>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <label class="block text-sm font-medium text-gray-700 w-1/3">Dirección</label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" id="display_direccion" readonly 
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed"
+                    {%if is_detail%} value="{{proveedor.direccion}}"{%endif%}>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <label class="block text-sm font-medium text-gray-700 w-1/3">Teléfono</label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" id="display_telefono" readonly 
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed"
+                    {%if is_detail%} value="{{proveedor.telefono}}"{%endif%}>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <label class="block text-sm font-medium text-gray-700 w-1/3">Email</label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" id="display_email" readonly 
+                    class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed"
+                    {%if is_detail%} value="{{proveedor.email}}"{%endif%}>
+                </div>
+            </div>
+            {%endwith%}
+        </div>
+
+
+        <hr class="my-6">
+        
+        <h3 class="text-xl font-semiblod text-gray-700 mb-4">Detalles Orden de Compra</h3>
+
+        <hr class="my-6">
+        <h3 class="text-xl font-semiblod text-gray-700 mb-4"> Linea Items</h3>
+
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">#</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">ID Material</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Nombre</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Ctd</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Ctd Recibida</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Unidad</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Precio</th>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Total</th>
+                        <th class="px-3 py-2"></th>
+                    </tr>
+                </thead>
+                <tbody id="linea-items-container" class="bg-white divide-y divide-gray-200">
+                    {% if is_detail %}
+                        {% for line in lineas_orden %}
+<<<<<<< HEAD
+                        <tr id="row_{{ forloop.counter}}" class="hover:bg-blue-50" data-unit-price="{{line.precio|stringformat:'f'}}" data-cantidad="{{line.cantidad}}" data-cantidad-recibida="{{line.cantidad_recibida}}">
+=======
+                        <tr id="row_{{ forloop.counter}}" class="hover:bg-blue-50">
+>>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
+                            <td class="px-3 py-2 text-sm text-gray-500">{{line.posicion}}</td>
+                            <td class="px-3 py-2 text-sm text-gray-500">{{line.id_material.id_material}}</td>
+                            <td class="px-3 py-2 text-sm text-gray-500">{{line.id_material.nombre}}</td>
+                            <td class="px-3 py-2 text-sm text-gray-500">{{line.cantidad}}</td>
+                            <td class="px-3 py-2 text-sm text-center text-gray-500">{{line.cantidad_recibida}}</td>
+                            <td class="px-3 py-2 text-sm text-gray-500">{{line.unidad_material}}</td>
+                            <td class="px-3 py-2 text-sm text-gray-500">{{line.precio}}</td>
+<<<<<<< HEAD
+                            <td class="px-3 py-2 text-sm text-gray-500 linea-total-detalle">
+                                {% if orden_compra.estado.simbolo == 'SOLICITADA' or orden_compra.estado.simbolo == 'APROBADA' %}
+                                    {% widthratio line.precio 1 line.cantidad %}
+                                {% else %}
+                                    {% widthratio line.precio 1 line.cantidad_recibida %}
+                                {% endif %}
+                            </td>      
+=======
+                            <td class="px-3 py-2 text-sm text-gray-500">{% widthratio line.precio 1 line.cantidad %}</td>      
+>>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
+                        </tr>
+                                                                               
+                        {% endfor %}
+                    {%else%}
+                    {%endif%}
+                </tbody>
+            </table>
+        </div>
+            <div class="flex  mt-4">
+                <div class="ml-auto text-lg font-bold">
+                    Total General: $<span id="total_general">{{orden_compra.total}}</span>
+                </div>
+            </div>
+        {% if not is_detail %}
+        <button type="button" id="add-item-btn" class="mt-4 bg-green-500 text-white font-semiblod py-2 px-4 rounded-lg transition-colors duration-300 hover:bg-green-600">
+            Agregar Item
+        </button>
+        {% endif %}
+        <hr class="my-6">
+        <div class="flex justify-end space-x-4 pt-6">
+        {% if is_detail %}
+
+            {% if orden_compra.estado.simbolo == 'SOLICITADA' %}
+                <button type="button" class="btn-estado bg-green-600 text-white px-4 py-2 rounded" data-url="{% url 'compras:cambiar_estado_orden' orden_compra.pk %}" data-simbolo="APROBADA">Aprobar</button>
+                <button type="button" class="btn-estado bg-red-600 text-white px-4 py-2 rounded" data-url="{% url 'compras:cambiar_estado_orden' orden_compra.pk %}"  data-simbolo="RECHAZADA">Rechazar</button>
+                <button type="button" class="btn-estado bg-yellow-600 text-white px-4 py-2 rounded" data-url="{% url 'compras:cambiar_estado_orden' orden_compra.pk %}" data-simbolo="CANCELADA">Cancelar</button>
+            {% endif %}
+            {% if orden_compra.estado.simbolo == 'APROBADA' or orden_compra.estado.simbolo == 'RECIBIDA PARCIAL'%}
+                <a href="{% url 'compras:recepcion_form' oc_pk=orden_compra.pk%}" class="bg-green-600 text-white font-semiblod py-2 px-6 rounded-lg transition-colors duration-300 hover:bg-green-700">
+                    Recepción
+                </a>
+            {% endif %}
+            {% if orden_compra.estado.simbolo == 'RECIBIDA' or orden_compra.estado.simbolo == 'RECIBIDA PARCIAL'%}
+                <a href="{% url 'compras:factura_compras_form' oc_pk=orden_compra.pk%}" class="bg-blue-600 text-white font-semiblod py-2 px-6 rounded-lg transition-colors duration-300 hover:bg-blue-700">
+                    Facturar
+                </a>
+            {% endif %}
+
+        <a href="{% url 'compras:lista_orden_compras'%}" class="bg-gray-600 text-white px-4 py-2 rounded">
+            Volver
+        </a>
+
+        {%else%}
+        <a href="{% url 'compras:lista_orden_compras'%}" class="bg-gray-300 text-gray-800 font-semiblod py-2 px-6 rounded-lg transition-colors duration-300 hover:bg-gray-400">
+            Cancelar
+        </a>
+        <button type="submit" class="bg-[#233b6e] text-white font-semiblod py-2 px-6 rounded-lg transition-colors duration-300 hover:bg-[#1a2c53]">
+            Crear Orden de Compra
+        </button>
+        {%endif%}
+        </div>
+    </form>
+</div>
+
+{% endblock content %}
+{% block extra_js %}
+
+<script>
+
+    const IS_DETAIL_STR = "{{is_detail|lower}}";
+    window.addEventListener('load', function(){
+        window.scrollTo(0,0);
+        const isDetailBool = (IS_DETAIL_STR === 'true');
+        const D = document;
+        const form = D.querySelector('form');
+        const [buscarI, lineaI, addB] = ['buscar_proveedor','linea-items-container','add-item-btn'].map(id => D.getElementById(id));
+        const csrf_token = D.querySelector('[name=csrfmiddlewaretoken]').value;
+        let lineCount = 0;
+        const URLs = {proveedor:'/compras/api/proveedores/detalles/', material:'/compras/api/materiales/detalles/', create:'/compras/crear_orden/'};
+        const SUPP_FIELDS = ['nombre_legal','rut_empresa','region','comuna','direccion','telefono','email'];
+
+
+        if (isDetailBool) {
+            console.log("Modo detalle activo");
+<<<<<<< HEAD
+
+            const formatMonto = (value) => Math.round(value).toLocaleString('es-CL');
+            const estadoOrden = "{{ orden_compra.estado.simbolo }}";
+            const calcularPorCantidadOrdenada = estadoOrden === "SOLICITADA" || estadoOrden === "APROBADA";
+            let totalDetalle = 0;
+
+            D.querySelectorAll('#linea-items-container tr').forEach(row => {
+                const cantidadBase = calcularPorCantidadOrdenada
+                    ? parseFloat(row.dataset.cantidad) || 0
+                    : parseFloat(row.dataset.cantidadRecibida) || 0;
+                const precio = parseFloat(row.dataset.unitPrice) || 0;
+                const totalLinea = cantidadBase * precio;
+                const totalDisplay = row.querySelector('.linea-total-detalle');
+
+                if (totalDisplay) {
+                    totalDisplay.textContent = formatMonto(totalLinea);
+                }
+
+                totalDetalle += totalLinea;
+            });
+
+            D.getElementById('total_general').textContent = formatMonto(totalDetalle);
+=======
+>>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
+            
+
+            const botones = document.querySelectorAll('.btn-estado');
+            console.log("Botones encontrados:", botones);
+
+            botones.forEach(btn => {
+                btn.addEventListener('click', async function () {
+                    const simbolo = this.dataset.simbolo;
+                    const url = this.dataset.url; // 👈 AQUÍ está la clave
+
+                    console.log("URL:", url);
+                    console.log("Click en:", simbolo);
+
+                    if (!confirm(`¿Cambiar estado a ${simbolo}?`)) return;
+
+                    const csrf_token = document.querySelector('[name=csrfmiddlewaretoken]').value;
+                    try {
+                        const response = await fetch(url, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRFToken': csrf_token
+                            },
+                            body: JSON.stringify({ simbolo: simbolo })
+                        });
+
+                        const data = await response.json();
+
+                        if (!response.ok) {
+                            throw new Error(data.error || 'Error al cambiar estado');
+                        }
+
+                        alert('Estado actualizado correctamente');
+                        location.reload();
+
+                    } catch (error) {
+                        console.error("ERROR:", error);
+                        alert(`Error: ${error.message}`);
+                    }
+                });
+            });
+
+            return;
+        }
+
+        const fetchData = (url,nombre) => fetch(url, {method:'GET', headers:{}})
+        .then(r => { if(r.status === 404) throw new Error(`${nombre} no encontrado`); if(!r.ok) throw new Error(`Error ${r.status}`); return r.json();});
+
+        const fillProveedor = (data,nombre) => {
+            D.getElementById('input_nombre').value = data.id_proveedor || '';
+            SUPP_FIELDS.forEach(f => {const el =
+                D.getElementById(`display_${f}`); if (el) el.value = data[f] || '';
+            })
+        };
+
+        const loadProveedor = (nombre) => {
+            if (!nombre) {alert('Ingresa nombre Proveedor'); fillProveedor({},''); return;}
+            fetchData(`${URLs.proveedor}${encodeURIComponent(nombre)}/`,'Proveedor')
+            .then(data => fillProveedor(data, nombre))
+            .catch(error =>{alert(`Error: ${error.message}`); fillProveedor({},'');});
+        }
+
+        const calcularTotalLinea = (rowId) => {
+            const cantidad = parseFloat(D.getElementById(`cantidad_${rowId}`).value) || 0;
+            const precio = parseFloat(D.getElementById(`precio_${rowId}`).value) || 0;
+
+            const total = cantidad * precio;
+
+            D.getElementById(`total_${rowId}`).value = total.toFixed(0); // sin decimales
+            calcularTotalGeneral();
+        };
+
+        const calcularTotalGeneral = () => {
+            let total = 0;
+
+            const rows = D.querySelectorAll('#linea-items-container tr');
+
+            rows.forEach(row => {
+                const input = row.querySelector('[id^="total_"]');
+                if (input) {
+                    total += parseFloat(input.value) || 0;
+                }
+            });
+
+            D.getElementById('total_general').textContent = total.toFixed(0);
+        };
+
+        const loadMaterial = (id,rowId) => {
+            if (!id) return;
+            fetchData(`${URLs.material}${id}/`,'Material')
+            .then(data => {
+                D.getElementById(`nombre_${rowId}`).value = data.nombre || '';
+                D.getElementById(`unidad_${rowId}`).value = data.unidades || '';
+                D.getElementById(`precio_${rowId}`).value = data.precio || '';
+                calcularTotalLinea(rowId); 
+            })
+            .catch(error => {
+                alert(`Error: ${error.message}`);
+                ['nombre','unidad'].forEach(f => D.getElementById(`${f}_${rowId}`).value = '')
+            });
+        };
+
+        const crearRowHTML = (c) =>
+        `<td class="px-3 py-2 text-sm text-gray-500">${c}</td>
+        <td class="px-3 py-2"><input type="text" id="id_material_${c}" name="id_material_${c}" required class="w-24 px-2 py-1 border border-gray-300 rounded-md text-sm focus:ring-blue-500 focus:border-blue-500"</td>
+        <td class="px-3 py-2"><input type="text" id="nombre_${c}" name="nombre_${c}" required class="w-48 px-2 py-1 border border-gray-300 rounded-md text-sm bg-gray-100 cursor-not-allowed"</td>
+        <td class="px-3 py-2"><input type="text" id="cantidad_${c}" name="cantidad_${c}" required class="w-48 px-2 py-1 border border-gray-300 rounded-md text-sm"</td>
+        <td class="px-3 py-2"><input type="text" id="unidad_${c}" name="unidad_${c}" required class="w-48 px-2 py-1 border border-gray-300 rounded-md text-sm bg-gray-100 cursor-not-allowed"</td>
+        <td class="px-3 py-2"><input type="text" id="precio_${c}" name="precio_${c}" required class="w-48 px-2 py-1 border border-gray-300 rounded-md text-sm bg-gray-100 cursor-not-allowed"</td>
+        <td class="px-3 py-2"><input type="text" id="total_${c}" class="w-32 px-2 py-1 border border-gray-300 rounded-md text-sm bg-gray-100" readonly></td>
+        <td class="px-3 py-2"><button type="button" class="remove-item-btn text-red-600 hover:text-red-900" data-row-id="${c}">Eliminar</button></td>`;
+
+        const addLine = () => {
+            lineCount++;
+            const newRow = D.createElement('tr');
+            newRow.id = `row_${lineCount}`;
+            newRow.innerHTML = crearRowHTML(lineCount)
+            lineaI.appendChild(newRow);
+
+            const cantidadI = D.getElementById(`cantidad_${lineCount}`);
+
+            cantidadI.addEventListener('input', () => {
+            calcularTotalLinea(lineCount);
+            });
+
+            const matI = D.getElementById(`id_material_${lineCount}`);
+            matI.addEventListener('keydown', e => {
+                if (e.key === 'Enter'){e.preventDefault(); loadMaterial(e.target.value.trim(), lineCount)}
+            })
+        };
+
+        const serialize = () => {
+            const [sId] = [D.getElementById('input_nombre').value];
+            if (!sId) {alert('Falta Proveedor'); return null;}
+            let [isValid, activeLines, lines] = [true, 0, []];
+
+            for (let i=1; i <= lineCount; i++) {
+                const row = D.getElementById(`row_${i}`);
+                if (row) {
+                    activeLines++;
+                    const [mId, nomb, ctd, unidad, precio] = [
+                        D.getElementById(`id_material_${i}`).value, D.getElementById(`nombre_${i}`).value,
+                        parseFloat(row.querySelector(`[name="cantidad_${i}"]`).value),D.getElementById(`unidad_${i}`).value,
+                        parseFloat(row.querySelector(`[name="precio_${i}"]`).value) 
+                    ];
+
+                    if(!mId || !nomb || ctd <=0 || !unidad || precio <= 0) {
+                        alert(`Linea ${i}: Información errónea o faltante`); isValid = false; break;
+                    }
+                    lines.push({posicion: activeLines, id_material: mId, cantidad: ctd})
+                    
+                }
+            }
+            if (!isValid) return null;
+            if (activeLines === 0) {alert("Debe ingresar al menos 1 linea"); return null;}
+
+            return {proveedor_id: sId, lineas: lines} 
+        };
+
+        form.addEventListener('submit', async e => {
+            e.preventDefault();
+            const payload = serialize();
+            const submitBtn = form.querySelector('button[type="submit"]');
+
+            if (!payload) return;
+            submitBtn.disabled = true; submitBtn.textContent = 'Creando...';
+
+            try {
+                const response = await fetch(URLs.create, {
+                    method:'POST', headers:{'Content-Type':'application/json','X-CSRFToken': csrf_token}, body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+                if (response.ok && response.status === 201) {
+                    alert(`OC ${data.id_orden_compra} creado exitosamente`);
+                    window.location.href = data.redirect_url} else {
+                        throw new Error(data.error || `Error ${response.status}`);
+                    }
+                } catch (error) {
+                    console.error(error);
+                    alert(`Error de creación: ${error.message}`);
+                } finally {
+                    submitBtn.disabled = false; submitBtn.textContent="Crear OC"
+                }
+        });
+        if (addB) {addB.addEventListener('click', addLine); addLine();}
+        lineaI.addEventListener('click', e => {
+            if (e.target.classList.contains('remove-item-btn'))
+            D.getElementById(`row_${e.target.dataset.rowId}`).remove();
+            calcularTotalGeneral();
+        })
+        buscarI.addEventListener('keydown', e => { if (e.key === 'Enter'){
+            e.preventDefault(); loadProveedor(buscarI.value.trim());
+        }
+    });
+});
+        
+        
+        
+</script>
+
+<<<<<<< HEAD
+{% endblock extra_js %}
+=======
+{% endblock extra_js %}
+>>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247

@@ -1,0 +1,179 @@
+{% extends 'app_erp/base.html'%}
+{% load static %}
+
+{% block content %}
+
+<h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 border-gray-400 pb-2">clientes</h2>
+
+<div class="max-w-xl mx-auto bg-white p-8 rounded-lg shadow-md mt-10">
+    <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 border-gray-400 pb-2">{% if cliente %}Editar cliente{%else%}Crear nuevo cliente{%endif%}</h2>
+    <form method="post" class="space-y-6">
+        {% csrf_token %}
+        {%if form.non_field_errors %}
+        <div class="bg-red-100 border-1-4 border-red-500 text-red-700 p-4 mb-4 rounded" role="alert">
+            {{form.non_field_errors}}
+        </div>
+        {% endif %}
+        <div class="space-y-4">
+            <div class="flex items-center space-x-4">
+                <label for="{{form.id_cliente.id_for_label}}" class="block text-sm font-medium text-gray-700 w-1/3"> ID cliente</label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" name="{{form.id_cliente.html_name}}" id="{{form.id_cliente.id_for_label}}" value="{{form.id_cliente.value|default:''}}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#233b6e]">
+                {% if form.id_cliente.errors %}
+                <div class="bg-red-100 border-1-4 border-red-500 text-red-700 p-2 mt-1 rounded text-sm">
+                    {{form.id_cliente.errors}}
+                </div>
+                {% endif %}
+                </div>    
+            </div>
+            <div class="flex items-center space-x-4">
+                <label for="{{form.nombre.id_for_label}}" class="block text-sm font-medium text-gray-700 w-1/3"> Nombre</label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" name="{{form.nombre.html_name}}" id="{{form.nombre.id_for_label}}" value="{{form.nombre.value|default:''}}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#233b6e]">
+                {% if form.nombre.errors %}
+                <div class="bg-red-100 border-1-4 border-red-500 text-red-700 p-2 mt-1 rounded text-sm">
+                    {{form.nombre.errors}}
+                </div>
+                {% endif %}
+                </div>    
+            </div>
+            <div class="flex items-center space-x-4">
+                <label for="{{form.rut_cliente.id_for_label}}" class="block text-sm font-medium text-gray-700 w-1/3"> Rut cliente </label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" name="{{form.rut_cliente.html_name}}" id="{{form.rut_cliente.id_for_label}}" value="{{form.rut_cliente.value|default:''}}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#233b6e]">
+                {% if form.rut_cliente.errors %}
+                <div class="bg-red-100 border-1-4 border-red-500 text-red-700 p-2 mt-1 rounded text-sm">
+                    {{form.rut_cliente.errors}}
+                </div>
+                {% endif %}
+                </div>    
+            </div>
+            <div class="flex items-center space-x-4">
+                <label for="{{form.region.id_for_label}}" class="block text-sm font-medium text-gray-700 w-1/3"> Región </label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" name="{{form.region.html_name}}" id="{{form.region.id_for_label}}" value="{{form.region.value|default:''}}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#233b6e]">
+                {% if form.region.errors %}
+                <div class="bg-red-100 border-1-4 border-red-500 text-red-700 p-2 mt-1 rounded text-sm">
+                    {{form.region.errors}}
+                </div>
+                {% endif %}
+                </div>    
+            </div>
+            <div class="flex items-center space-x-4">
+                <label for="{{form.comuna.id_for_label}}" class="block text-sm font-medium text-gray-700 w-1/3"> Comuna </label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" name="{{form.comuna.html_name}}" id="{{form.comuna.id_for_label}}" value="{{form.comuna.value|default:''}}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#233b6e]">
+                {% if form.comuna.errors %}
+                <div class="bg-red-100 border-1-4 border-red-500 text-red-700 p-2 mt-1 rounded text-sm">
+                    {{form.comuna.errors}}
+                </div>
+                {% endif %}
+                </div>    
+            </div>
+            <div class="flex items-center space-x-4">
+                <label for="{{form.direccion.id_for_label}}" class="block text-sm font-medium text-gray-700 w-1/3"> Dirección </label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" name="{{form.direccion.html_name}}" id="{{form.direccion.id_for_label}}" value="{{form.direccion.value|default:''}}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#233b6e]">
+                {% if form.direccion.errors %}
+                <div class="bg-red-100 border-1-4 border-red-500 text-red-700 p-2 mt-1 rounded text-sm">
+                    {{form.direccion.errors}}
+                </div>
+                {% endif %}
+                </div>    
+            </div>
+            <div class="flex items-center space-x-4">
+                <label for="{{form.telefono.id_for_label}}" class="block text-sm font-medium text-gray-700 w-1/3"> Teléfono </label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" name="{{form.telefono.html_name}}" id="{{form.telefono.id_for_label}}" value="{{form.telefono.value|default:''}}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#233b6e]">
+                {% if form.telefono.errors %}
+                <div class="bg-red-100 border-1-4 border-red-500 text-red-700 p-2 mt-1 rounded text-sm">
+                    {{form.telefono.errors}}
+                </div>
+                {% endif %}
+                </div>    
+            </div>
+            <div class="flex items-center space-x-4">
+                <label for="{{form.telefono2.id_for_label}}" class="block text-sm font-medium text-gray-700 w-1/3"> Teléfono 2</label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" name="{{form.telefono2.html_name}}" id="{{form.telefono2.id_for_label}}" value="{{form.telefono2.value|default:''}}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#233b6e]">
+                {% if form.telefono2.errors %}
+                <div class="bg-red-100 border-1-4 border-red-500 text-red-700 p-2 mt-1 rounded text-sm">
+                    {{form.telefono2.errors}}
+                </div>
+                {% endif %}
+                </div>    
+            </div>
+            <div class="flex items-center space-x-4">
+                <label for="{{form.email.id_for_label}}" class="block text-sm font-medium text-gray-700 w-1/3"> Email </label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" name="{{form.email.html_name}}" id="{{form.email.id_for_label}}" value="{{form.email.value|default:''}}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#233b6e]">
+                {% if form.email.errors %}
+                <div class="bg-red-100 border-1-4 border-red-500 text-red-700 p-2 mt-1 rounded text-sm">
+                    {{form.email.errors}}
+                </div>
+                {% endif %}
+                </div>    
+            </div>
+            <div class="flex items-center space-x-4">
+                <label for="{{form.email2.id_for_label}}" class="block text-sm font-medium text-gray-700 w-1/3"> Email 2</label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" name="{{form.email2.html_name}}" id="{{form.email2.id_for_label}}" value="{{form.email2.value|default:''}}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#233b6e]">
+                {% if form.email2.errors %}
+                <div class="bg-red-100 border-1-4 border-red-500 text-red-700 p-2 mt-1 rounded text-sm">
+                    {{form.email2.errors}}
+                </div>
+                {% endif %}
+                </div>    
+            </div>
+            <div class="flex items-center space-x-4">
+                <label for="{{form.canal_compra.id_for_label}}" class="block text-sm font-medium text-gray-700 w-1/3"> Canal de compra </label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" name="{{form.canal_compra.html_name}}" id="{{form.canal_compra.id_for_label}}" value="{{form.canal_compra.value|default:''}}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#233b6e]">
+                {% if form.canal_compra.errors %}
+                <div class="bg-red-100 border-1-4 border-red-500 text-red-700 p-2 mt-1 rounded text-sm">
+                    {{form.canal_compra.errors}}
+                </div>
+                {% endif %}
+                </div>    
+            </div>
+            <div class="flex items-center space-x-4">
+                <label for="{{form.condiciones_pago.id_for_label}}" class="block text-sm font-medium text-gray-700 w-1/3"> Condiciones de pago </label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" name="{{form.condiciones_pago.html_name}}" id="{{form.condiciones_pago.id_for_label}}" value="{{form.condiciones_pago.value|default:''}}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#233b6e]">
+                {% if form.condiciones_pago.errors %}
+                <div class="bg-red-100 border-1-4 border-red-500 text-red-700 p-2 mt-1 rounded text-sm">
+                    {{form.condiciones_pago.errors}}
+                </div>
+                {% endif %}
+                </div>    
+            </div>
+            <div class="flex items-center space-x-4">
+                <label for="{{form.metodo_pago.id_for_label}}" class="block text-sm font-medium text-gray-700 w-1/3"> Método de pago </label>
+                <div class="mt-1 w-2/3">
+                    <input type="text" name="{{form.metodo_pago.html_name}}" id="{{form.metodo_pago.id_for_label}}" value="{{form.metodo_pago.value|default:''}}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#233b6e]">
+                {% if form.metodo_pago.errors %}
+                <div class="bg-red-100 border-1-4 border-red-500 text-red-700 p-2 mt-1 rounded text-sm">
+                    {{form.metodo_pago.errors}}
+                </div>
+                {% endif %}
+                </div>    
+            </div>
+            <div class="flex items-center space-x-4">
+                <label for="{{form.estado.id_for_label}}" class="block text-sm font-medium text-gray-700 w-1/3"> Estado</label>
+                <div class="mt-1 w-2/3">
+                    <select name="{{form.estado.html_name}}" id="{{form.estado.id_for_label}}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#233b6e]">
+                        <option value="Activo {% if form.estado.value == 'Activo' %}selected{%endif%}">Activo</option>
+                        <option value="Inactivo {%if form.estado.value == 'Inactivo' %}selected{% endif %}">Inactivo</option>
+                        <input type="hidden" name="{{form.creado_por_id.html_name}}" value="{{user.username}}">
+                    </select>
+                </div>    
+            </div>
+        </div>
+        <div class="flex justify-end space-x-4">
+            <a href="{% url 'clientes:lista_clientes'%}" class="bg-gray-300 text-gray-800 font-semiblod py-2 px-6 rounded-lg transition-colors duration-300 hover:gray-400">Cancelar</a>
+            <button type="submit" class="bg-[#233b6e] text-white font-semiblod py-2 px-6 rounded-lg transition-colors duration-300 hover:bg-[#1a2c53]">{% if cliente %}Editar{%else%} Crear{%endif%}</button>
+        </div>
+    </form>
+</div>
+
+{% endblock content %}
