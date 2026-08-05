@@ -6,11 +6,7 @@ class Proveedor(models.Model):
     id_proveedor = models.CharField(max_length=50, null=True, unique=True, verbose_name='id_proveedor')
     nombre_legal = models.CharField(max_length=100, verbose_name='nombre_legal')
     nombre = models.CharField(max_length=250, blank=True, verbose_name='nombre')
-<<<<<<< HEAD
     rut_empresa = models.CharField(max_length=12, unique=True, verbose_name='rut_empresa')
-=======
-    rut_empresa = models.CharField(max_length=12, verbose_name='rut_empresa')
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
     region = models.CharField(max_length=100, verbose_name='region')
     comuna = models.CharField(max_length=100, verbose_name='comuna')
     direccion = models.CharField(max_length=250, blank=True, verbose_name='direccion')

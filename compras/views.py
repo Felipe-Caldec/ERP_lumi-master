@@ -21,13 +21,10 @@ from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import getSampleStyleSheet
-<<<<<<< HEAD
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.enums import TA_RIGHT
 from reportlab.lib.units import cm
 from xml.sax.saxutils import escape
-=======
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
 
 def traer_detalles_proveedor(request, nombre):
 
@@ -178,22 +175,20 @@ def lista_orden_compras(request):
         return redirect('dashboard')
     
     orden_compra_list = OrdenCompra.objects.select_related('nombre_proveedor','estado','creado_por').all()
-
     id_orden_compra = request.GET.get('id_orden_compra')
-<<<<<<< HEAD
     nombre_proveedor = request.GET.get('nombre_proveedor')
     fecha_emision = request.GET.get('fecha_emision')
     total = request.GET.get('total')
-=======
+
     nombre_proveedor = request.GET.get('nombre_proveedor__nombre_proveedor_id')
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
+
     estado_simbolo = request.GET.get('estado_simbolo')
 
     if id_orden_compra:
         orden_compra_list = orden_compra_list.filter(id_orden_compra__icontains = id_orden_compra)
     if nombre_proveedor:
         orden_compra_list = orden_compra_list.filter(nombre_proveedor__nombre__icontains = nombre_proveedor)
-<<<<<<< HEAD
+
     if fecha_emision:
         orden_compra_list = orden_compra_list.filter(fecha_emision=fecha_emision)
     if total:
@@ -201,8 +196,6 @@ def lista_orden_compras(request):
             orden_compra_list = orden_compra_list.filter(total=float(total))
         except ValueError:
             orden_compra_list = orden_compra_list.none()
-=======
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
     if estado_simbolo:
         orden_compra_list = orden_compra_list.filter(estado__simbolo__iexact=estado_simbolo)
 
@@ -242,294 +235,9 @@ def lista_orden_compras(request):
 
     return render(request, 'compras/lista_orden_compras.html', context)
 
-<<<<<<< HEAD
 def generar_pdf_oc_basico(request, oc_id):
-=======
-def generar_pdf_oc(request, oc_id):
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
-
-    orden = get_object_or_404(OrdenCompra, id_orden_compra=oc_id)
-    lineas = PedidoOrdenCompra.objects.filter(id_orden_compra=orden)
-
-    response = HttpResponse(content_type='application/pdf')
-    response['Content-Disposition'] = f'attachment; filename="OC_{orden.id_orden_compra}.pdf"'
-
-    doc = SimpleDocTemplate(response, pagesize=letter)
-    elements = []
-    styles = getSampleStyleSheet()
-
-    # 🏢 Título
-    elements.append(Paragraph(f"Orden de Compra #{orden.id_orden_compra}", styles['Title']))
-    elements.append(Spacer(1, 12))
-
-    # 👤 Datos proveedor
-    proveedor = orden.nombre_proveedor
-
-    elements.append(Paragraph(f"<b>Proveedor:</b> {proveedor.nombre}", styles['Normal']))
-    elements.append(Paragraph(f"<b>Nombre legal:</b> {proveedor.nombre_legal}", styles['Normal']))
-    elements.append(Paragraph(f"<b>RUT:</b> {proveedor.rut_empresa}", styles['Normal']))
-    elements.append(Paragraph(f"<b>Dirección:</b> {proveedor.direccion}", styles['Normal']))
-    elements.append(Spacer(1, 12))
-
-    # Datos emisor
-
-    elements.append(Paragraph(f"<b>Emisor:</b> LUMI Ltda", styles['Normal']))
-    elements.append(Paragraph(f"<b>Nombre legal:</b> LUMI servicios Ltda", styles['Normal']))
-    elements.append(Paragraph(f"<b>RUT:</b> 84.900.312-4", styles['Normal']))
-    elements.append(Paragraph(f"<b>Dirección:</b> los andes 4322", styles['Normal']))
-    elements.append(Spacer(1, 12))
-
-    # 📦 Tabla de productos
-    data = [["#", "Material", "Cantidad", "Formato", "Precio", "Total"]]
-
-    total_general = 0
-
-    for linea in lineas:
-        material = linea.id_material
-
-        total_linea = linea.cantidad * linea.precio
-        total_general += total_linea
-
-        data.append([
-            linea.posicion,
-            material.nombre,
-            linea.cantidad,
-            f"{material.cantidad}{material.unidad_medida.simbolo}",
-            f"${linea.precio:,.0f}",
-            f"${total_linea:,.0f}"
-        ])
-
-    # 🧮 Total final
-    data.append(["", "", "", "", "TOTAL", f"${total_general:,.0f}"])
-
-    table = Table(data)
-
-    table.setStyle(TableStyle([
-        ('BACKGROUND', (0,0), (-1,0), colors.grey),
-        ('TEXTCOLOR',(0,0),(-1,0),colors.white),
-
-        ('GRID', (0,0), (-1,-1), 1, colors.black),
-
-        ('BACKGROUND', (-2,-1), (-1,-1), colors.lightgrey),
-        ('ALIGN', (-1,-1), (-1,-1), 'RIGHT')
-    ]))
-
-    elements.append(table)
-
-    doc.build(elements)
-
-    return response
-
-<<<<<<< HEAD
-
-def generar_pdf_oc(request, oc_id):
-
-    orden = get_object_or_404(OrdenCompra, id_orden_compra=oc_id)
-    lineas = PedidoOrdenCompra.objects.filter(id_orden_compra=orden).order_by('posicion')
-    proveedor = orden.nombre_proveedor
-
-    response = HttpResponse(content_type='application/pdf')
-    response['Content-Disposition'] = f'attachment; filename="OC_{orden.id_orden_compra}.pdf"'
-
-    doc = SimpleDocTemplate(
-        response,
-        pagesize=letter,
-        rightMargin=1.6 * cm,
-        leftMargin=1.6 * cm,
-        topMargin=1.5 * cm,
-        bottomMargin=1.4 * cm,
-        title=f"Orden de Compra {orden.id_orden_compra}",
-    )
-    elements = []
-    styles = getSampleStyleSheet()
-
-    azul_lumi = colors.HexColor('#233B6E')
-    gris_borde = colors.HexColor('#D9DEE8')
-    gris_claro = colors.HexColor('#F4F6FA')
-    texto_gris = colors.HexColor('#4B5563')
-
-    title_style = ParagraphStyle(
-        'OcTitle',
-        parent=styles['Title'],
-        fontName='Helvetica-Bold',
-        fontSize=18,
-        leading=22,
-        textColor=azul_lumi,
-        alignment=TA_RIGHT,
-        spaceAfter=6,
-    )
-    section_style = ParagraphStyle(
-        'SectionTitle',
-        parent=styles['Heading3'],
-        fontName='Helvetica-Bold',
-        fontSize=10,
-        leading=12,
-        textColor=azul_lumi,
-        spaceAfter=6,
-    )
-    normal_style = ParagraphStyle(
-        'OcNormal',
-        parent=styles['Normal'],
-        fontName='Helvetica',
-        fontSize=8.5,
-        leading=11,
-        textColor=texto_gris,
-    )
-    small_style = ParagraphStyle(
-        'OcSmall',
-        parent=styles['Normal'],
-        fontName='Helvetica',
-        fontSize=7.5,
-        leading=10,
-        textColor=texto_gris,
-    )
-
-    def text(value):
-        return escape(str(value or ''))
-
-    def money(value):
-        return f"${value:,.0f}".replace(",", ".")
-
-    def footer(canvas, doc_obj):
-        canvas.saveState()
-        canvas.setStrokeColor(gris_borde)
-        canvas.line(doc_obj.leftMargin, 1.05 * cm, letter[0] - doc_obj.rightMargin, 1.05 * cm)
-        canvas.setFont('Helvetica', 7)
-        canvas.setFillColor(texto_gris)
-        canvas.drawString(doc_obj.leftMargin, 0.65 * cm, f"Orden de Compra {orden.id_orden_compra}")
-        canvas.drawRightString(letter[0] - doc_obj.rightMargin, 0.65 * cm, f"Pagina {doc_obj.page}")
-        canvas.restoreState()
-
-    header_table = Table([[
-        Paragraph("<b>LUMI Servicios Ltda</b><br/>RUT: 84.900.312-4<br/>Los Andes 4322", normal_style),
-        Paragraph(f"ORDEN DE COMPRA<br/><font size='13'>#{text(orden.id_orden_compra)}</font>", title_style),
-    ]], colWidths=[8.5 * cm, 8.5 * cm])
-    header_table.setStyle(TableStyle([
-        ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 10),
-        ('LINEBELOW', (0, 0), (-1, -1), 1.2, azul_lumi),
-    ]))
-    elements.append(header_table)
-    elements.append(Spacer(1, 14))
-
-    info_table = Table([
-        [
-            Paragraph("DATOS DEL PROVEEDOR", section_style),
-            Paragraph("DATOS DE LA ORDEN", section_style),
-        ],
-        [
-            Paragraph(
-                f"<b>Proveedor:</b> {text(proveedor.nombre)}<br/>"
-                f"<b>Nombre legal:</b> {text(proveedor.nombre_legal)}<br/>"
-                f"<b>RUT:</b> {text(proveedor.rut_empresa)}<br/>"
-                f"<b>Direccion:</b> {text(proveedor.direccion)}<br/>"
-                f"<b>Comuna / Region:</b> {text(proveedor.comuna)} / {text(proveedor.region)}<br/>"
-                f"<b>Email:</b> {text(proveedor.email)}",
-                normal_style,
-            ),
-            Paragraph(
-                f"<b>Numero OC:</b> {text(orden.id_orden_compra)}<br/>"
-                f"<b>Fecha emision:</b> {orden.fecha_emision.strftime('%d-%m-%Y') if orden.fecha_emision else ''}<br/>"
-                f"<b>Estado:</b> {text(orden.estado.simbolo if orden.estado else '')}<br/>"
-                f"<b>Solicitado por:</b> {text(orden.creado_por.username if orden.creado_por else 'N/A')}",
-                normal_style,
-            ),
-        ],
-    ], colWidths=[8.5 * cm, 8.5 * cm])
-    info_table.setStyle(TableStyle([
-        ('BACKGROUND', (0, 0), (-1, 0), gris_claro),
-        ('BOX', (0, 0), (-1, -1), 0.7, gris_borde),
-        ('INNERGRID', (0, 0), (-1, -1), 0.5, gris_borde),
-        ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-        ('LEFTPADDING', (0, 0), (-1, -1), 8),
-        ('RIGHTPADDING', (0, 0), (-1, -1), 8),
-        ('TOPPADDING', (0, 0), (-1, -1), 7),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 7),
-    ]))
-    elements.append(info_table)
-    elements.append(Spacer(1, 16))
-
-    elements.append(Paragraph("DETALLE DE ITEMS", section_style))
-    data = [["#", "ID Material", "Descripcion", "Cantidad", "Formato", "Precio Unit.", "Total"]]
-
-    total_general = 0
-
-    for linea in lineas:
-        material = linea.id_material
-        total_linea = linea.cantidad * linea.precio
-        total_general += total_linea
-
-        data.append([
-            linea.posicion,
-            Paragraph(text(material.id_material), small_style),
-            Paragraph(text(material.nombre), small_style),
-            linea.cantidad,
-            f"{material.cantidad}{material.unidad_medida.simbolo}",
-            money(linea.precio),
-            money(total_linea),
-        ])
-
-    data.append(["", "", "", "", "", "TOTAL", money(total_general)])
-
-    table = Table(
-        data,
-        colWidths=[0.8 * cm, 2.2 * cm, 5.3 * cm, 2.0 * cm, 2.0 * cm, 2.3 * cm, 2.4 * cm],
-        repeatRows=1,
-    )
-    table.setStyle(TableStyle([
-        ('BACKGROUND', (0, 0), (-1, 0), azul_lumi),
-        ('TEXTCOLOR', (0, 0), (-1, 0), colors.white),
-        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
-        ('FONTSIZE', (0, 0), (-1, 0), 8),
-        ('ALIGN', (0, 0), (-1, 0), 'CENTER'),
-        ('BOTTOMPADDING', (0, 0), (-1, 0), 7),
-        ('TOPPADDING', (0, 0), (-1, 0), 7),
-        ('GRID', (0, 0), (-1, -2), 0.35, gris_borde),
-        ('FONTNAME', (0, 1), (-1, -1), 'Helvetica'),
-        ('FONTSIZE', (0, 1), (-1, -1), 8),
-        ('VALIGN', (0, 1), (-1, -1), 'TOP'),
-        ('ALIGN', (0, 1), (0, -1), 'CENTER'),
-        ('ALIGN', (3, 1), (3, -1), 'RIGHT'),
-        ('ALIGN', (5, 1), (-1, -1), 'RIGHT'),
-        ('LEFTPADDING', (0, 0), (-1, -1), 5),
-        ('RIGHTPADDING', (0, 0), (-1, -1), 5),
-        ('TOPPADDING', (0, 1), (-1, -1), 6),
-        ('BOTTOMPADDING', (0, 1), (-1, -1), 6),
-        ('SPAN', (0, -1), (4, -1)),
-        ('BACKGROUND', (0, -1), (-1, -1), gris_claro),
-        ('LINEABOVE', (0, -1), (-1, -1), 1, azul_lumi),
-        ('FONTNAME', (5, -1), (-1, -1), 'Helvetica-Bold'),
-        ('TEXTCOLOR', (5, -1), (-1, -1), azul_lumi),
-    ]))
-    elements.append(table)
-    elements.append(Spacer(1, 18))
-
-    nota_table = Table([[
-        Paragraph("OBSERVACIONES", section_style),
-        Paragraph(
-            "Este documento formaliza la solicitud de compra indicada. "
-            "Los valores se expresan en pesos chilenos y no incluyen condiciones adicionales que no hayan sido acordadas con el proveedor.",
-            normal_style,
-        ),
-    ]], colWidths=[4.0 * cm, 13.0 * cm])
-    nota_table.setStyle(TableStyle([
-        ('BOX', (0, 0), (-1, -1), 0.6, gris_borde),
-        ('BACKGROUND', (0, 0), (0, 0), gris_claro),
-        ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-        ('LEFTPADDING', (0, 0), (-1, -1), 8),
-        ('RIGHTPADDING', (0, 0), (-1, -1), 8),
-        ('TOPPADDING', (0, 0), (-1, -1), 8),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 8),
-    ]))
-    elements.append(nota_table)
-
-    doc.build(elements, onFirstPage=footer, onLaterPages=footer)
-
-    return response
 
 
-=======
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
 @login_required
 def detalle_orden_compra(request, pk):
 
@@ -870,8 +578,5 @@ def post_factura_compras(request):
         return JsonResponse({'error':'Formato JSON inválido del requerimiento'}, status=400)
     except Exception as e:
         print(f"ERROR CRITICO: {e}")
-<<<<<<< HEAD
         return JsonResponse({'error': f'Inesperado error en el servidor:{str(e)}'}, status=500)
-=======
         return JsonResponse({'error': f'Inesperado error en el servidor:{str(e)}'}, status=500)
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247

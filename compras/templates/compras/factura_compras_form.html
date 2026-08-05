@@ -27,11 +27,7 @@
         <div class="flex items-center space-x-4">
             <label for="fecha_vencimiento" class="block text-sm font-medium text-gray-700 w-1/3">Monto Total</label>
             <div class="mt-1 w-2/3">
-<<<<<<< HEAD
                 <input type="text" id="monto_total" readonly class="w-2/3 px-3 py-2 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed"
-=======
-                <input type="text" readonly class="w-2/3 px-3 py-2 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed"
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
                 value="{{monto_total|floatformat:0}}">
             </div>
         </div>
@@ -52,19 +48,11 @@
                         <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Precio</th>
                         <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Unidad</th>
                         <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-winder">Total</th>
-<<<<<<< HEAD
-=======
-                        <th class="px-3 py-2"></th>
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
                     </tr>
                 </thead>
                 <tbody id="linea-items-container" class="bg-white divide-y divide-gray-200">
                         {% for line in lineas_orden %}
-<<<<<<< HEAD
                         <tr class="hover:bg-blue-50" data-unit-price="{{line.precio|stringformat:'f'}}">
-=======
-                        <tr class="hover:bg-blue-50">
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
                             <td class="px-3 py-2 text-sm text-gray-500">{{line.posicion}}</td>
                             <td class="px-3 py-2 text-sm text-gray-500">{{line.id_material.id_material}}</td>
                             <td class="px-3 py-2 text-sm text-center text-gray-500">{{line.cantidad}}</td>
@@ -74,21 +62,14 @@
                                 name="cantidad_{{line.pk}}" 
                                 id="cantidad_{{line.pk}}"
                                 data-pk="{{line.pk}}"
-<<<<<<< HEAD
                                 data-max-cantidad="{{line.cantidad_facturar}}"
-=======
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
                                 value="{{line.cantidad_facturar}}"
                                 min= 0
                                 max="{{line.cantidad_facturar}}"
                                 class="input-cantidad-factura w-20 px-2 py-1 border border-gray-300 rounded-md text-sm focus:ring-green-500 focus:border-green-500 text-right"
                                 >
                             </td>
-<<<<<<< HEAD
                             <td class="px-3 py-2 text-sm text-gray-500">{{line.precio|floatformat:0}}</td> 
-=======
-                            <td class="px-3 py-2 text-sm text-gray-500" data-unit-price="{{line.precio}}">{{line.precio|floatformat:0}}</td> 
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
                             <td class="px-3 py-2 text-sm text-gray-500">{{line.id_material.cantidad|floatformat:0}} {{line.id_material.unidad_medida.simbolo}}</td>
                             <td class="px-3 py-2 text-sm text-gray-500 linea-total-display">{{line.linea_total|floatformat:0}}</td> 
                             <td class="hidden"><input type="hidden" name="linea_pk" value="{{line.pk}}"></td>    
@@ -98,14 +79,11 @@
                 </tbody>
             </table>
         </div>
-<<<<<<< HEAD
         <div class="flex mt-4">
             <div class="ml-auto text-lg font-bold">
                 Total Factura: $<span id="total_factura_display">{{monto_total|floatformat:0}}</span>
             </div>
         </div>
-=======
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
 
         <hr class="my-6">
         <div class="flex justify-end space-x-4 pt-6">
@@ -129,7 +107,6 @@
         const form = document.getElementById('factura-compra-form');
         const submitBtn = document.getElementById('post-fact-btn');
         const inputCantidadFactura = document.querySelectorAll('.input-cantidad-factura');
-<<<<<<< HEAD
         const montoTotalInput = document.getElementById('monto_total');
         const totalFacturaDisplay = document.getElementById('total_factura_display');
 
@@ -150,24 +127,15 @@
             montoTotalInput.value = totalFormateado;
             totalFacturaDisplay.textContent = totalFormateado;
         };
-=======
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
 
         const actualizarLineaTotal = (input) => {
             const row = input.closest('tr');
             const cantidad = parseFloat(input.value) || 0;
-<<<<<<< HEAD
             const precio = parseFloat(row.dataset.unitPrice) || 0;
             const totalDisplay = row.querySelector('.linea-total-display');
             const total = cantidad * precio;
             totalDisplay.textContent = formatMonto(total);
             actualizarTotalFactura();       
-=======
-            const precio = parseFloat(row.dataset.unitPrice);
-            const totalDisplay = row.querySelector('.linea-total-display');
-            const total = cantidad * precio;
-            totalDisplay.textContent = total.toFixed(2);       
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
         };
 
         const validarCantidades = () => {
@@ -201,20 +169,14 @@
                 const linePK = hiddenInput.value;
                 const inputCantidad = document.getElementById(`cantidad_${linePK}`);
                 const cantidadaFacturar = parseFloat(inputCantidad.value) || 0;
-<<<<<<< HEAD
                 const maxCantidad = parseFloat(inputCantidad.dataset.maxCantidad) || 0;
-=======
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
 
                 if (cantidadaFacturar < 0) {
                         isValid = false;
                     }
-<<<<<<< HEAD
                 if (cantidadaFacturar > maxCantidad) {
                         isValid = false;
                     }
-=======
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
                 if (cantidadaFacturar > 0) {
                     lines.push({
                         linea_pk : linePK,
@@ -224,11 +186,7 @@
             });
 
             if (!isValid) {
-<<<<<<< HEAD
                 alert('Cantidad para facturar no puede ser negativa ni mayor al máximo permitido');
-=======
-                alert('Cantidad para facturar no puede ser negativa');
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
                 return;
             }
             if (lines.length == 0) {
@@ -288,17 +246,10 @@
                 actualizarLineaTotal(this);
             });
         });
-<<<<<<< HEAD
         actualizarTotalFactura();
-=======
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
     });
   
         
 </script>
 
-<<<<<<< HEAD
 {% endblock extra_js %}
-=======
-{% endblock extra_js %}
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247

@@ -14,7 +14,6 @@
         </div>
         <div class="col-span-1">
             <label for="nombre_proveedor" class="block text-sm font-medium text-gray-700">Nombre Proveedor</label>
-<<<<<<< HEAD
             <input type="text" name="nombre_proveedor" id="nombre_proveedor" value="{{request.GET.nombre_proveedor}}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring-indigo-200 focus:ring-opacity-50">
         </div>
         <div class="col-span-1">
@@ -24,17 +23,6 @@
         <div class="col-span-1">
             <label for="total" class="block text-sm font-medium text-gray-700">Total</label>
             <input type="number" step="0.01" name="total" id="total" value="{{request.GET.total}}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring-indigo-200 focus:ring-opacity-50">
-=======
-            <input type="text" name="nombre_proveedor" id="nombre_proveedor" value="{{request.GET.nombre_proveedor__nombre_proveedor}}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring-indigo-200 focus:ring-opacity-50">
-        </div>
-        <div class="col-span-1">
-            <label for="fecha_emision" class="block text-sm font-medium text-gray-700">Fecha Emision</label>
-            <input type="text" name="fecha_emision" id="fecha_emision" value="{{request.GET.fecha_emision}}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring-indigo-200 focus:ring-opacity-50">
-        </div>
-        <div class="col-span-1">
-            <label for="total" class="block text-sm font-medium text-gray-700">Total</label>
-            <input type="text" name="total" id="total" value="{{request.GET.total}}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring-indigo-200 focus:ring-opacity-50">
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
         </div>
         <div class="col-span-1">
             <label for="estado_simbolo" class="block text-sm font-medium text-gray-700">Estado</label>
@@ -122,11 +110,7 @@
 
         {% if page_obj.has_previous %}
         <a href="?page={{ page_obj.previous_page_number }}&id_orden_compra={{ request.GET.id_orden_compra }}
-<<<<<<< HEAD
             &nombre_proveedor={{ request.GET.nombre_proveedor }}&fecha_emision={{ request.GET.fecha_emision }}&total={{ request.GET.total }}&estado_simbolo={{ request.GET.estado_simbolo }}"
-=======
-            &nombre_proveedor={{ request.GET.nombre_proveedor }}&estado_simbolo={{ request.GET.estado_simbolo }}"
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
            class="px-3 py-2 border rounded bg-white hover:bg-gray-100">
             &lsaquo;
         </a>
@@ -139,11 +123,7 @@
                 </span>
             {% else %}
                 <a href="?page={{ i }}&id_orden_compra={{ request.GET.id_orden_compra }}&nombre_proveedor={{ request.GET.nombre_proveedor }}
-<<<<<<< HEAD
                     &fecha_emision={{ request.GET.fecha_emision }}&total={{ request.GET.total }}&estado_simbolo={{ request.GET.estado_simbolo }}"class="px-3 py-2 border rounded bg-white hover:bg-gray-100">
-=======
-                    &estado_simbolo={{ request.GET.estado_simbolo }}"class="px-3 py-2 border rounded bg-white hover:bg-gray-100">
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
                     {{ i }}
                 </a>
             {% endif %}
@@ -151,11 +131,7 @@
 
         {% if page_obj.has_next %}
         <a href="?page={{ page_obj.next_page_number }}&id_orden_compra={{ request.GET.id_orden_compra }}
-<<<<<<< HEAD
             &nombre_proveedor={{ request.GET.nombre_proveedor }}&fecha_emision={{ request.GET.fecha_emision }}&total={{ request.GET.total }}&estado_simbolo={{ request.GET.estado_simbolo }}"
-=======
-            &nombre_proveedor={{ request.GET.nombre_proveedor }}&estado_simbolo={{ request.GET.estado_simbolo }}"
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
            class="px-3 py-2 border rounded bg-white hover:bg-gray-100">
             &rsaquo;
         </a>
@@ -165,8 +141,4 @@
 {% endif %}
 </div>
 
-<<<<<<< HEAD
 {% endblock content %}
-=======
-{% endblock content %}
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247

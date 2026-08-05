@@ -11,13 +11,10 @@ from django.db import models
 from users.models import UserRole
 from django.contrib import messages
 
-<<<<<<< HEAD
 
 def _normalizar_header_csv(header):
     return header.strip().lower().replace(" ", "_")
 
-=======
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
 @login_required
 def lista_clientes(request):
 
@@ -69,11 +66,7 @@ def lista_clientes(request):
         writer = csv.writer(response)
 
         writer.writerow(['ID cliente','Nombre','Rut cliente','Region','Comuna','Direccion','Telefono','Telefono2','Email','Email2',
-<<<<<<< HEAD
                          'Canal compra','Condiciones pago','Metodo pago','Estado',
-=======
-                         'Canal compra','Condiciones pago','Metodo pago','Estado'
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
                          'Creador por','Creado el','Modificado el'])
 
         for cliente in cliente_list:
@@ -202,7 +195,6 @@ def crear_bulk_clientes(request):
                 except Exception as e:
                     return render(request, 'clientes/cargar_bulk_clientes.html', {'form':form})
 
-<<<<<<< HEAD
             # DETECTA AUTOMATICAMENTE EL SEPARADOR
             try:
                 delimiter = csv.Sniffer().sniff(data_set[:1024], delimiters=",;").delimiter
@@ -211,26 +203,13 @@ def crear_bulk_clientes(request):
 
             io_string = io.StringIO(data_set) # cargar los datos en memoria
             reader = csv.DictReader(io_string, delimiter=delimiter) # EN CHILE CSV SUELE SEPARAR CON ;
-=======
-            # DETECTA AUTOMATICAMENTE EL SEPARADO
-            """sniffer = csv.Sniffer()
-            dialect = sniffer.sniff(data_set[:1024])"""
-
-            io_string = io.StringIO(data_set) # cargar los datos en memoria
-            reader = csv.DictReader(io_string, delimiter=",") # EN CHILE CSV SEPARA CON ; Y NO CON ,
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
 
             if reader.fieldnames: # elimina caracteres invisibles
                 if reader.fieldnames[0].startswith('\ufeff'):
                     reader.fieldnames[0] = reader.fieldnames[0].lstrip('\ufeff')
                     
-<<<<<<< HEAD
                 cleaned_fieldnames = [_normalizar_header_csv(key) for key in reader.fieldnames]
                 reader.fieldnames = cleaned_fieldnames
-=======
-                cleaned_fielnames = [key.strip().lower() for key in reader.fieldnames]
-                reader.fieldnames = cleaned_fielnames
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
                 
             successful_records = []
             error_records = []
@@ -241,12 +220,9 @@ def crear_bulk_clientes(request):
                 row_number = i + 2
                 form_data = {}
 
-<<<<<<< HEAD
                 if not any(row.values()):
                     continue
 
-=======
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
                 for key,value in row.items():
                     cleaned_value = value.strip() if isinstance(value,str) else value
                     form_data[key] = cleaned_value
@@ -294,11 +270,7 @@ def crear_bulk_clientes(request):
 def descargar_template_clientes(request):
 
     header_fields = ['id_cliente','nombre','rut_cliente','region','comuna','direccion','telefono','telefono2',
-<<<<<<< HEAD
                      'email','email2','canal_compra','condiciones_pago', 'metodo_pago','estado']
-=======
-                     'email','email2','canal_compra','condiciones_pago','metodo_pago','estado']
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
     
     response = HttpResponse(content_type='text/csv')
     response['Content-Disposition'] = 'attachment; filename="cliente_template.csv"'

@@ -133,11 +133,7 @@
                 <tbody id="linea-items-container" class="bg-white divide-y divide-gray-200">
                     {% if is_detail %}
                         {% for line in lineas_orden %}
-<<<<<<< HEAD
                         <tr id="row_{{ forloop.counter}}" class="hover:bg-blue-50" data-unit-price="{{line.precio|stringformat:'f'}}" data-cantidad="{{line.cantidad}}" data-cantidad-recibida="{{line.cantidad_recibida}}">
-=======
-                        <tr id="row_{{ forloop.counter}}" class="hover:bg-blue-50">
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
                             <td class="px-3 py-2 text-sm text-gray-500">{{line.posicion}}</td>
                             <td class="px-3 py-2 text-sm text-gray-500">{{line.id_material.id_material}}</td>
                             <td class="px-3 py-2 text-sm text-gray-500">{{line.id_material.nombre}}</td>
@@ -145,7 +141,6 @@
                             <td class="px-3 py-2 text-sm text-center text-gray-500">{{line.cantidad_recibida}}</td>
                             <td class="px-3 py-2 text-sm text-gray-500">{{line.unidad_material}}</td>
                             <td class="px-3 py-2 text-sm text-gray-500">{{line.precio}}</td>
-<<<<<<< HEAD
                             <td class="px-3 py-2 text-sm text-gray-500 linea-total-detalle">
                                 {% if orden_compra.estado.simbolo == 'SOLICITADA' or orden_compra.estado.simbolo == 'APROBADA' %}
                                     {% widthratio line.precio 1 line.cantidad %}
@@ -153,9 +148,6 @@
                                     {% widthratio line.precio 1 line.cantidad_recibida %}
                                 {% endif %}
                             </td>      
-=======
-                            <td class="px-3 py-2 text-sm text-gray-500">{% widthratio line.precio 1 line.cantidad %}</td>      
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
                         </tr>
                                                                                
                         {% endfor %}
@@ -230,7 +222,6 @@
 
         if (isDetailBool) {
             console.log("Modo detalle activo");
-<<<<<<< HEAD
 
             const formatMonto = (value) => Math.round(value).toLocaleString('es-CL');
             const estadoOrden = "{{ orden_compra.estado.simbolo }}";
@@ -253,8 +244,6 @@
             });
 
             D.getElementById('total_general').textContent = formatMonto(totalDetalle);
-=======
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247
             
 
             const botones = document.querySelectorAll('.btn-estado');
@@ -456,8 +445,4 @@
         
 </script>
 
-<<<<<<< HEAD
 {% endblock extra_js %}
-=======
-{% endblock extra_js %}
->>>>>>> 87faf0acea1e8ae84645730ee7bb189b4e6d4247

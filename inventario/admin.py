@@ -1,6 +1,6 @@
 from django.contrib import admin
 from .models import MovimientosInventario, TipoMovimiento, LocalizacionInventario, Stock
-from rangefilter.filters import DateRangeFilter
+
 
 @admin.register(MovimientosInventario)
 class MovimientosInventarioAdmin(admin.ModelAdmin):
